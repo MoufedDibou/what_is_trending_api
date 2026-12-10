@@ -13,7 +13,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(\Modules\Geography\Services\GeographyService::class);
+        $this->app->singleton(\Modules\Geography\Services\GeographyResolver::class);
     }
 
     /**

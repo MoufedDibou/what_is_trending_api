@@ -1,0 +1,24 @@
+<?php
+
+namespace Modules\Geography\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Shared\Http\Resources\TranslatableResourceTrait;
+
+class VillageResource extends JsonResource
+{
+    use TranslatableResourceTrait;
+
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'slug' => $this->slug,
+            'name' => $this->tr('name'),
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
+            'city' => new CityResource($this->whenLoaded('city')),
+        ];
+    }
+}
