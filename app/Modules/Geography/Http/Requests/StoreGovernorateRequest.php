@@ -3,6 +3,7 @@
 namespace Modules\Geography\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 
 class StoreGovernorateRequest extends FormRequest
 {
@@ -23,4 +24,13 @@ class StoreGovernorateRequest extends FormRequest
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ];
     }
+
+
+    protected function prepareForValidation(): void
+    {
+    $this->merge([
+        'slug' => $this->slug
+            ?: Str::slug($this->name_en ?? ''),
+    ]);
+}
 }
