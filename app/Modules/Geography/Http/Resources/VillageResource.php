@@ -19,6 +19,7 @@ class VillageResource extends JsonResource
             'name_en' => $this->name_en,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
+            'is_active' => $this->is_active,
             'city' => new CityResource($this->whenLoaded('city')),
         ];
     }

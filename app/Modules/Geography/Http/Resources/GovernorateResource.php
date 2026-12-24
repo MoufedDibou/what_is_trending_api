@@ -21,6 +21,7 @@ class GovernorateResource extends JsonResource
             'description_en' => $this->description_en,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
+            'is_active' => $this->is_active,
             'country' => new CountryResource($this->whenLoaded('country')),
             'cities_count' => $this->whenCounted('cities'),
             'cities' => CityResource::collection($this->whenLoaded('cities')),

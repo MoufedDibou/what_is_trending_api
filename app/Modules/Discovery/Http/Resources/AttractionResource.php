@@ -23,6 +23,7 @@ class AttractionResource extends JsonResource
             'phone' => $this->phone,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
+            'is_published' => $this->is_published,
             'category' => new CategoryResource($this->whenLoaded('category')),
             'images' => AttractionImageResource::collection($this->whenLoaded('images')),
             'location' => $this->whenLoaded('attractable', fn() => [

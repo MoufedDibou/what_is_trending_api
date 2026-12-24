@@ -21,6 +21,7 @@ class CityResource extends JsonResource
             'description_en' => $this->description_en,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
+            'is_active' => $this->is_active,
             'governorate' => new GovernorateResource($this->whenLoaded('governorate')),
             'villages_count' => $this->whenCounted('villages'),
             'villages' => VillageResource::collection($this->whenLoaded('villages')),
