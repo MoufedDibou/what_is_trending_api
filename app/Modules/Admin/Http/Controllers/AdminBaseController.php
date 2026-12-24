@@ -14,10 +14,15 @@ abstract class AdminBaseController extends Controller
     abstract protected function resource(): string;
     abstract protected function storeRequest(): string;
     abstract protected function updateRequest(): string;
+    protected function withCounts(): array   { return []; }
+    protected function withRelations(): array { return []; }
 
     public function index(Request $request)
     {
         $query = $this->model()::query();
+
+        if ($counts = $this->withCounts())  $query->withCount($counts);
+        if ($rels   = $this->withRelations()) $query->with($rels);
 
         if ($request->filled('search')) {
             $search = $request->string('search')->toString();

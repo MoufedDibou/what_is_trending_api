@@ -15,8 +15,10 @@ class AttractionResource extends JsonResource
         return [
             'id' => $this->id,
             'slug' => $this->slug,
-            'title' => $this->tr('title'),
-            'description' => $this->tr('description'),
+            'title_ar' => $this->title_ar,
+            'title_en' => $this->title_en,
+            'description_ar' => $this->description_ar,
+            'description_en' => $this->description_en,
             'address' => $this->tr('address'),
             'phone' => $this->phone,
             'latitude' => $this->latitude,

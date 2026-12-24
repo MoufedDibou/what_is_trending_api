@@ -12,4 +12,6 @@ class AdminGovernorateController extends AdminBaseController
     protected function resource(): string { return GovernorateResource::class; }
     protected function storeRequest(): string { return StoreGovernorateRequest::class; }
     protected function updateRequest(): string { return UpdateGovernorateRequest::class; }
+    protected function withCounts(): array    { return ['cities']; }
+    protected function withRelations(): array { return ['country']; }
 }

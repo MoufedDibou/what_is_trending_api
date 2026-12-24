@@ -13,12 +13,14 @@ class GovernorateResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this['id'],
-            'slug' => $this['slug'],
-            'name' => $this->tr('name'),
-            'description' => $this->tr('description'),
-            'latitude' => $this['latitude'],
-            'longitude' => $this['longitude'],
+            'id' => $this->id,
+            'slug' => $this->slug,
+            'name_ar' => $this->name_ar,
+            'name_en' => $this->name_en,
+            'description_ar' => $this->description_ar,
+            'description_en' => $this->description_en,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'country' => new CountryResource($this->whenLoaded('country')),
             'cities_count' => $this->whenCounted('cities'),
             'cities' => CityResource::collection($this->whenLoaded('cities')),

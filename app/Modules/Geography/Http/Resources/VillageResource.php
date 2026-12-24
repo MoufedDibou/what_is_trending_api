@@ -15,7 +15,8 @@ class VillageResource extends JsonResource
         return [
             'id' => $this->id,
             'slug' => $this->slug,
-            'name' => $this->tr('name'),
+            'name_ar' => $this->name_ar,
+            'name_en' => $this->name_en,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
             'city' => new CityResource($this->whenLoaded('city')),

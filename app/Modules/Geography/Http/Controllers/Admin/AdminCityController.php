@@ -12,4 +12,6 @@ class AdminCityController extends AdminBaseController
     protected function resource(): string { return CityResource::class; }
     protected function storeRequest(): string { return StoreCityRequest::class; }
     protected function updateRequest(): string { return UpdateCityRequest::class; }
+    protected function withCounts(): array    { return ['villages']; }
+    protected function withRelations(): array { return ['governorate']; }
 }

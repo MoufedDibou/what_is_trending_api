@@ -7,9 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Modules\Discovery\Models\Attraction;
+use Modules\Shared\Models\Concerns\HasSlug;
 
 class Governorate extends Model
 {
+    use HasSlug;
     protected $fillable = [
         'country_id', 'name_ar', 'name_en', 'slug',
         'description_ar', 'description_en', 'latitude', 'longitude',

@@ -12,4 +12,5 @@ class AdminVillageController extends AdminBaseController
     protected function resource(): string { return VillageResource::class; }
     protected function storeRequest(): string { return StoreVillageRequest::class; }
     protected function updateRequest(): string { return UpdateVillageRequest::class; }
+    protected function withRelations(): array { return ['city']; }
 }

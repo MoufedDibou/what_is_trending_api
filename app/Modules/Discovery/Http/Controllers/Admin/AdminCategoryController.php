@@ -12,4 +12,5 @@ class AdminCategoryController extends AdminBaseController
     protected function resource(): string { return CategoryResource::class; }
     protected function storeRequest(): string { return StoreCategoryRequest::class; }
     protected function updateRequest(): string { return UpdateCategoryRequest::class; }
+    protected function withCounts(): array    { return ['attractions']; }
 }
