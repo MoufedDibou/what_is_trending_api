@@ -29,8 +29,8 @@ abstract class AdminBaseController extends Controller
             $query->where(fn($q) => $q
                 ->where('name_ar', 'like', "%{$search}%")
                 ->orWhere('name_en', 'like', "%{$search}%")
-                ->orWhere('title_ar', 'like', "%{$search}%")
-                ->orWhere('title_en', 'like', "%{$search}%")
+                // ->orWhere('title_ar', 'like', "%{$search}%")
+                // ->orWhere('title_en', 'like', "%{$search}%")
             );
         }
 
